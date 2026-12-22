@@ -87,21 +87,38 @@
           (click)="closeMenu()">
           Contact
         </a> -->
+<a routerLink="/" class="nav-item" (click)="closeMenu()">
+  Home
+</a>
 
-<a routerLink="/" class="nav-item" (click)="closeMenu()">Home</a>
+<a href="/rooms" class="nav-item"
+   (click)="$event.preventDefault(); navigateToHomeSection('rooms', '/rooms')">
+  Rooms & Suites
+</a>
 
-<a routerLink="/rooms" class="nav-item" (click)="closeMenu()">Rooms & Suites</a>
+<a routerLink="/amenities" class="nav-item" (click)="closeMenu()">
+  Amenities
+</a>
 
-<a routerLink="/amenities" class="nav-item" (click)="closeMenu()">Amenities</a>
+<a href="/services" class="nav-item"
+   (click)="$event.preventDefault(); navigateToHomeSection('services', '/services')">
+  Services
+</a>
 
-<a routerLink="/services" class="nav-item" (click)="closeMenu()">Services</a>
+<a href="/attractions" class="nav-item"
+   (click)="$event.preventDefault(); navigateToHomeSection('attractions', '/attractions')">
+  Attractions
+</a>
 
-<a routerLink="/attractions" class="nav-item" (click)="closeMenu()">Attractions</a>
+<a href="/accessibility" class="nav-item"
+   (click)="$event.preventDefault(); navigateToHomeSection('accessibility', '/accessibility')">
+  Accessibility
+</a>
 
-<a routerLink="/accessibility" class="nav-item" (click)="closeMenu()">Accessibility</a>
-
-<a routerLink="/contact" class="nav-item" (click)="closeMenu()">Contact</a>
-
+<a href="/contact" class="nav-item"
+   (click)="$event.preventDefault(); navigateToHomeSection('contact', '/contact')">
+  Contact
+</a>
 
         <!-- More dropdown -->
         <div class="more">

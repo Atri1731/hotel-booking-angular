@@ -39,11 +39,23 @@ export class Navbar {
     this.moreOpen = false;
   }
 
-  navigateToHomeSection(section: string): void {
+  async navigateToHomeSection(
+    section: string,
+    route: string
+  ): Promise<void> {
     this.closeMenu();
 
-    this.router.navigate(['/'], {
-      fragment: section
-    });
+    await this.router.navigateByUrl(route);
+
+    setTimeout(() => {
+      const element = document.getElementById(section);
+
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 150);
   }
 }

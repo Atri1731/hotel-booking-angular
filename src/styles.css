@@ -238,3 +238,11 @@ section {
     transition-duration: .01ms !important;
   }
 }
+
+#rooms,
+#services,
+#attractions,
+#accessibility,
+#contact {
+  scroll-margin-top: 120px;
+}
