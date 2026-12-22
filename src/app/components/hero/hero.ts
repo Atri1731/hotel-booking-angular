@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-hero',
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './hero.html',
   styleUrl: './hero.css'
 })
-export class Hero {}
+export class Hero {
+  @Input() title = 'Welcome to Best Value Inn';
+  @Input() subtitle = 'Enjoy a comfortable and relaxing stay in Portland.';
+  @Input() backgroundImage = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85';
+}

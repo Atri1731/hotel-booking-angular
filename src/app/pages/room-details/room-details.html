@@ -1,0 +1,137 @@
+
+@if (selectedRoom; as room) {
+  <section class="details-page">
+
+    <div class="details-container">
+
+      <a routerLink="/" fragment="rooms" class="back-link">
+        <span>←</span> Back to all rooms
+      </a>
+
+      <div class="details-heading">
+        <div>
+          <span class="section-label">YOUR STAY IN PORTLAND</span>
+          <h1>{{ room.name }}</h1>
+          <p>Enjoy a comfortable and relaxing stay at Best Value Inn.</p>
+        </div>
+
+        <span class="room-tag">{{ room.tag }}</span>
+      </div>
+
+      <div class="details-layout">
+
+        <div class="details-main">
+
+          <div class="main-image">
+            <img [src]="room.image" [alt]="room.name">
+          </div>
+
+          <div class="room-overview">
+            <div class="overview-item">
+              <span class="overview-icon">▣</span>
+              <div>
+                <strong>{{ room.bed }}</strong>
+                <small>Sleeping arrangement</small>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <span class="overview-icon">♙</span>
+              <div>
+                <strong>{{ room.guests }}</strong>
+                <small>Guest capacity</small>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <span class="overview-icon">⌂</span>
+              <div>
+                <strong>Comfortable Stay</strong>
+                <small>Room experience</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-section">
+            <span class="section-label">ABOUT THIS ROOM</span>
+            <h2>Room Overview</h2>
+            <p>{{ room.description }}</p>
+          </div>
+
+          <div class="details-section amenities-section">
+            <span class="section-label">ROOM FACILITIES</span>
+            <h2>Amenities & Features</h2>
+
+            <div class="amenities-grid">
+              @for (feature of room.features; track feature) {
+                <div class="amenity-item">
+                  <span class="check-icon">✓</span>
+                  {{ feature }}
+                </div>
+              }
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="booking-card">
+
+          <span class="section-label">ROOM RATE</span>
+
+          <div class="booking-price">
+            <strong>{{ room.price }}</strong>
+            <span>/ night</span>
+          </div>
+
+          <p class="booking-description">
+            Contact our front desk to check availability and make your reservation.
+          </p>
+
+          <a href="tel:+15037774786" class="booking-button">
+            Call to Book <span>↗</span>
+          </a>
+
+          <div class="booking-divider"></div>
+
+          <div class="contact-information">
+            <span>Need assistance?</span>
+            <strong>Call our front desk</strong>
+            <a href="tel:+15037774786">+1 (503) 777-4786</a>
+          </div>
+
+          <div class="booking-note">
+            <span>✓</span>
+            Our team is ready to help with your stay.
+          </div>
+
+        </aside>
+
+      </div>
+
+      <div class="other-rooms">
+        <div>
+          <span class="section-label">EXPLORE MORE</span>
+          <h2>Other Room Options</h2>
+        </div>
+
+        <div class="other-room-links">
+          @for (otherRoom of rooms; track otherRoom.slug) {
+            @if (otherRoom.slug !== room.slug) {
+              <a [routerLink]="['/rooms', otherRoom.slug]">
+                {{ otherRoom.name }} <span>↗</span>
+              </a>
+            }
+          }
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+} @else {
+  <section class="not-found">
+    <h1>Room Not Found</h1>
+    <p>Sorry, we couldn't find the room you're looking for.</p>
+    <a routerLink="/">Return to Homepage</a>
+  </section>
+}

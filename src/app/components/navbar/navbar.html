@@ -11,9 +11,7 @@
 
       <div class="top-contact">
         <span>DIRECT BOOKING · BEST VALUE</span>
-        <a href="tel:+15037774786">
-          +1 (503) 777-4786
-        </a>
+        <a href="tel:+15037774786">+1 (503) 777-4786</a>
       </div>
     </div>
   </div>
@@ -23,59 +21,109 @@
     <div class="header-container navigation-inner">
 
       <!-- Brand -->
-      <a href="#home" class="brand" (click)="closeMenu()">
+      <a routerLink="/" class="brand" (click)="closeMenu()">
         <span class="brand-mark">B</span>
-
         <span class="brand-info">
           <strong>BEST VALUE INN</strong>
           <small>PORTLAND, OREGON</small>
         </span>
       </a>
 
-      <!-- Desktop and Mobile Navigation -->
+      <!-- Navigation -->
       <nav class="nav-links" [class.menu-open]="menuOpen">
 
-        <a href="#home" class="nav-item" (click)="closeMenu()">Home</a>
+        <!-- <a
+          routerLink="/"
+          fragment="home"
+          class="nav-item"
+          (click)="closeMenu()">
+          Home
+        </a>
 
-        <a href="#rooms" class="nav-item" (click)="closeMenu()">
+        <a
+          routerLink="/"
+          fragment="rooms"
+          class="nav-item"
+          (click)="closeMenu()">
           Rooms & Suites
         </a>
 
-     <a href="#amenities" class="nav-item" (click)="closeMenu()">
-  Amenities
-</a>
+        <a
+          routerLink="/amenities"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeMenu()">
+          Amenities
+        </a>
 
-<a href="#services" class="nav-item" (click)="closeMenu()">
-  Services
-</a>
+        <a
+          routerLink="/"
+          fragment="services"
+          class="nav-item"
+          (click)="closeMenu()">
+          Services
+        </a>
 
-<a href="#attractions" class="nav-item" (click)="closeMenu()">
-  Attractions
-</a>
-        <a href="#accessibility" class="nav-item" (click)="closeMenu()">
+        <a
+          routerLink="/"
+          fragment="attractions"
+          class="nav-item"
+          (click)="closeMenu()">
+          Attractions
+        </a>
+
+        <a
+          routerLink="/"
+          fragment="accessibility"
+          class="nav-item"
+          (click)="closeMenu()">
           Accessibility
         </a>
 
-        <a href="#contact" class="nav-item" (click)="closeMenu()">
+        <a
+          routerLink="/"
+          fragment="contact"
+          class="nav-item"
+          (click)="closeMenu()">
           Contact
-        </a>
+        </a> -->
+
+<a routerLink="/" class="nav-item" (click)="closeMenu()">Home</a>
+
+<a routerLink="/rooms" class="nav-item" (click)="closeMenu()">Rooms & Suites</a>
+
+<a routerLink="/amenities" class="nav-item" (click)="closeMenu()">Amenities</a>
+
+<a routerLink="/services" class="nav-item" (click)="closeMenu()">Services</a>
+
+<a routerLink="/attractions" class="nav-item" (click)="closeMenu()">Attractions</a>
+
+<a routerLink="/accessibility" class="nav-item" (click)="closeMenu()">Accessibility</a>
+
+<a routerLink="/contact" class="nav-item" (click)="closeMenu()">Contact</a>
+
 
         <!-- More dropdown -->
         <div class="more">
+
           <button
             type="button"
             class="nav-item more-trigger"
             (click)="toggleMore()"
             [attr.aria-expanded]="moreOpen">
+
             More
             <span class="chevron" [class.rotate]="moreOpen"></span>
+
           </button>
 
-      <div class="more-dropdown" [class.dropdown-open]="moreOpen">
-  <a routerLink="/about" (click)="closeMenu()">About Us</a>
-  <a routerLink="/gallery" (click)="closeMenu()">Gallery</a>
-  <a routerLink="/careers" (click)="closeMenu()">Careers</a>
-</div>
+          <div class="more-dropdown" [class.dropdown-open]="moreOpen">
+
+            <a routerLink="/about" (click)="closeMenu()">About Us</a>
+            <a routerLink="/gallery" (click)="closeMenu()">Gallery</a>
+            <a routerLink="/careers" (click)="closeMenu()">Careers</a>
+
+          </div>
         </div>
 
         <a
@@ -100,9 +148,11 @@
         (click)="toggleMenu()"
         [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
         [attr.aria-expanded]="menuOpen">
+
         <span [class.line-one]="menuOpen"></span>
         <span [class.line-two]="menuOpen"></span>
         <span [class.line-three]="menuOpen"></span>
+
       </button>
 
     </div>

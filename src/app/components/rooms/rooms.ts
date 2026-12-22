@@ -5,12 +5,14 @@ import {
   ElementRef,
   OnDestroy
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-rooms',
   standalone: true,
   templateUrl: './rooms.html',
-  styleUrl: './rooms.css'
+  styleUrl: './rooms.css',
+  imports: [RouterLink]
 })
 export class Rooms implements AfterViewInit, OnDestroy {
   private observer?: IntersectionObserver;

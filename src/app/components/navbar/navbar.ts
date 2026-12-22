@@ -1,10 +1,15 @@
+
 import { Component, HostListener } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive
+} from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
@@ -12,6 +17,8 @@ export class Navbar {
   menuOpen = false;
   moreOpen = false;
   isScrolled = false;
+
+  constructor(private router: Router) {}
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
@@ -30,5 +37,13 @@ export class Navbar {
   closeMenu(): void {
     this.menuOpen = false;
     this.moreOpen = false;
+  }
+
+  navigateToHomeSection(section: string): void {
+    this.closeMenu();
+
+    this.router.navigate(['/'], {
+      fragment: section
+    });
   }
 }

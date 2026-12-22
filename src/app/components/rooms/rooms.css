@@ -1,8 +1,20 @@
 
-.rooms-section {
+/* .rooms-section {
   padding: 105px 0;
   background: var(--background);
   overflow: hidden;
+} */
+
+#rooms {
+  position: relative;
+  width: 100%;
+  padding: 105px 0;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.room-card {
+  cursor: pointer;
 }
 
 /* Section heading */
@@ -320,9 +332,13 @@
 /* Mobile */
 
 @media (max-width: 650px) {
-  .rooms-section {
+  /* .rooms-section {
     padding: 65px 0;
-  }
+  } */
+
+#rooms {
+  padding: 65px 0;
+}
 
   .section-heading {
     margin-bottom: 35px;
@@ -412,3 +428,4 @@
     transition: none;
   }
 }
+

@@ -141,6 +141,9 @@
 /* NAV LINKS */
 
 .nav-links {
+    font: inherit;
+  color: inherit;
+  text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,6 +162,12 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color .3s ease;
+}
+
+.nav-item {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .nav-item::after {

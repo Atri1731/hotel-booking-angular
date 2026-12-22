@@ -1,0 +1,135 @@
+
+<!-- ROOMS HERO -->
+<section class="rooms-hero">
+  <div class="rooms-hero-overlay"></div>
+
+  <div class="rooms-hero-content">
+    <span class="eyebrow">COMFORT • VALUE • CONVENIENCE</span>
+
+    <h1>Our Rooms</h1>
+
+    <p>
+      Find your perfect space to relax, recharge and enjoy
+      a comfortable stay in Portland.
+    </p>
+
+    <a routerLink="/" class="hero-btn">Explore Hotel</a>
+  </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="rooms-intro">
+  <span class="section-label">STAY WITH COMFORT</span>
+
+  <h2>Find The Perfect Room For Your Stay</h2>
+
+  <p>
+    Whether you're travelling alone, as a couple or with family,
+    Best Value Inn offers comfortable accommodation designed
+    to make your visit relaxing and convenient.
+  </p>
+</section>
+
+
+<!-- ROOM CARDS -->
+<section class="rooms-list">
+  <div class="room-card" *ngFor="let room of rooms; let i = index">
+
+    <div class="room-image">
+      <img [src]="room.image" [alt]="room.name">
+
+      <span class="room-number">
+        ROOM 0{{ i + 1 }}
+      </span>
+    </div>
+
+    <div class="room-content">
+
+      <span class="room-category">COMFORTABLE STAY</span>
+
+      <h3>{{ room.name }}</h3>
+
+      <p class="room-description">
+        {{ room.description }}
+      </p>
+
+      <div class="room-info">
+
+        <div>
+          <span class="info-label">BED TYPE</span>
+          <strong>{{ room.bed }}</strong>
+        </div>
+
+        <div>
+          <span class="info-label">GUESTS</span>
+          <strong>Up to {{ room.guests }} Guests</strong>
+        </div>
+
+        <div>
+          <span class="info-label">ROOM TYPE</span>
+          <strong>{{ room.size }}</strong>
+        </div>
+
+      </div>
+
+      <div class="room-bottom">
+
+        <div class="room-price">
+          <strong>${{ room.price }}</strong>
+          <span>/ night</span>
+        </div>
+
+        <a href="tel:+15037774786" class="book-btn">
+          Book Now
+          <span>→</span>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- AMENITIES -->
+<section class="room-amenities">
+
+  <div class="amenities-heading">
+    <span class="section-label">EVERYTHING YOU NEED</span>
+
+    <h2>Room Amenities</h2>
+
+    <p>
+      Enjoy convenient in-room facilities throughout your stay.
+    </p>
+  </div>
+
+  <div class="amenities-grid">
+
+    <div class="amenity-item" *ngFor="let amenity of amenities">
+      <span class="amenity-check">✓</span>
+      <span>{{ amenity }}</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BOOKING CTA -->
+<section class="rooms-cta">
+
+  <span class="section-label">PLAN YOUR VISIT</span>
+
+  <h2>Your Comfortable Stay Starts Here</h2>
+
+  <p>
+    Contact our team for room availability and booking enquiries.
+  </p>
+
+  <a href="tel:+15037774786" class="cta-btn">
+    Call +1 (503) 777-4786
+  </a>
+
+</section>

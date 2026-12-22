@@ -20,7 +20,7 @@ export class Amenities implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const elements =
       this.elementRef.nativeElement.querySelectorAll(
-        '.amenities-heading, .amenities-image, .amenity-card'
+        '.amenity-card'
       );
 
     this.observer = new IntersectionObserver(
