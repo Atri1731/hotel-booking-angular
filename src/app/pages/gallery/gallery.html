@@ -1,0 +1,82 @@
+<!-- GALLERY HERO -->
+<section class="gallery-hero">
+  <div class="gallery-hero-overlay"></div>
+
+  <div class="container gallery-hero-content">
+    <span class="section-label">A GLIMPSE OF OUR STAY</span>
+
+    <h1>Our Gallery</h1>
+
+    <p>
+      Explore a visual glimpse of the comfort and convenience
+      you can enjoy at Best Value Inn.
+    </p>
+
+    <a routerLink="/" class="gallery-breadcrumb">
+      Home <span>/</span> Gallery
+    </a>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="gallery-heading">
+      <span class="section-label">EXPLORE OUR SPACE</span>
+      <h2 class="section-title">Moments of Comfort</h2>
+      <p>
+        Take a look at our collection of hotel-inspired spaces
+        and interiors.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      @for (image of images; track image.url; let i = $index) {
+        <button
+          type="button"
+          class="gallery-card"
+          [class.gallery-card-large]="i === 0 || i === 3"
+          (click)="openImage(image.url)"
+          [attr.aria-label]="'View ' + image.title"
+        >
+          <img [src]="image.url" [alt]="image.title" />
+
+          <div class="gallery-card-overlay">
+            <span>{{ image.category }}</span>
+            <h3>{{ image.title }}</h3>
+            <span class="gallery-zoom">↗</span>
+          </div>
+        </button>
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- IMAGE LIGHTBOX -->
+@if (selectedImage) {
+  <div
+    class="gallery-lightbox"
+    (click)="closeImage()"
+    (keydown.escape)="closeImage()"
+    tabindex="0"
+    role="button"
+    aria-label="Close enlarged image"
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image"
+      (click)="closeImage(); $event.stopPropagation()"
+    >
+      ×
+    </button>
+
+    <img
+      [src]="selectedImage"
+      alt="Enlarged gallery photograph"
+      (click)="$event.stopPropagation()"
+    />
+  </div>
+}

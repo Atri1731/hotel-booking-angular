@@ -1,0 +1,306 @@
+/* CAREERS HERO */
+
+.careers-hero {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+
+  background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800');
+  background-size: cover;
+  background-position: center;
+}
+
+.careers-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 32, 27, 0.78);
+}
+
+.careers-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 80px 20px;
+  animation: careersReveal 0.9s ease both;
+}
+
+.careers-hero-content .section-label,
+.careers-content .section-label,
+.benefits-heading .section-label,
+.careers-cta-content .section-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.careers-hero h1 {
+  margin: 20px 0;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 64px);
+}
+
+.careers-hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.careers-breadcrumb {
+  display: inline-flex;
+  gap: 12px;
+  margin-top: 28px;
+  color: white;
+  font-size: 12px;
+}
+
+.careers-breadcrumb span {
+  color: var(--accent);
+}
+
+/* INTRO */
+
+.careers-intro {
+  padding: 100px 20px;
+  background: white;
+}
+
+.careers-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.careers-image {
+  height: 460px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.careers-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.careers-image:hover img {
+  transform: scale(1.05);
+}
+
+.careers-content h2 {
+  margin: 15px 0 22px;
+}
+
+.careers-content p {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.careers-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 15px;
+  padding: 16px 22px;
+  background: var(--primary);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.careers-button:hover {
+  background: var(--accent);
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+
+/* BENEFITS */
+
+.careers-benefits {
+  padding: 100px 20px;
+  background: #f7f7f3;
+}
+
+.benefits-heading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.benefits-heading h2 {
+  margin: 15px 0;
+}
+
+.benefits-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.benefit-card {
+  padding: 38px 28px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
+}
+
+.benefit-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  background: #f4eee5;
+  border-radius: 50%;
+  font-size: 27px;
+}
+
+.benefit-card h3 {
+  margin-bottom: 12px;
+  color: var(--primary);
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+}
+
+.benefit-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CTA */
+
+.careers-cta {
+  padding: 85px 20px;
+  background: var(--primary);
+  text-align: center;
+}
+
+.careers-cta-content h2 {
+  margin: 18px 0;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 45px);
+}
+
+.careers-cta-content p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.careers-cta-button {
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+  margin: 28px 0 20px;
+  padding: 16px 25px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.careers-cta-button:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+.careers-phone {
+  display: block;
+  color: white;
+  font-size: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes careersReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .careers-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .careers-image {
+    height: 380px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .careers-hero {
+    min-height: 360px;
+  }
+
+  .careers-intro,
+  .careers-benefits {
+    padding: 70px 18px;
+  }
+
+  .careers-image {
+    height: 300px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .careers-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .careers-hero-content {
+    animation: none;
+  }
+
+  .careers-image img,
+  .benefit-card,
+  .careers-button,
+  .careers-cta-button {
+    transition: none;
+  }
+}

@@ -1,0 +1,111 @@
+
+<header class="header" [class.scrolled]="isScrolled">
+
+  <!-- Top information strip -->
+  <div class="top-strip">
+    <div class="header-container top-strip-inner">
+      <span class="location">
+        <span class="top-icon">⌖</span>
+        3310 SE 82nd Ave, Portland, Oregon
+      </span>
+
+      <div class="top-contact">
+        <span>DIRECT BOOKING · BEST VALUE</span>
+        <a href="tel:+15037774786">
+          +1 (503) 777-4786
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <div class="navigation-bar">
+    <div class="header-container navigation-inner">
+
+      <!-- Brand -->
+      <a href="#home" class="brand" (click)="closeMenu()">
+        <span class="brand-mark">B</span>
+
+        <span class="brand-info">
+          <strong>BEST VALUE INN</strong>
+          <small>PORTLAND, OREGON</small>
+        </span>
+      </a>
+
+      <!-- Desktop and Mobile Navigation -->
+      <nav class="nav-links" [class.menu-open]="menuOpen">
+
+        <a href="#home" class="nav-item" (click)="closeMenu()">Home</a>
+
+        <a href="#rooms" class="nav-item" (click)="closeMenu()">
+          Rooms & Suites
+        </a>
+
+     <a href="#amenities" class="nav-item" (click)="closeMenu()">
+  Amenities
+</a>
+
+<a href="#services" class="nav-item" (click)="closeMenu()">
+  Services
+</a>
+
+<a href="#attractions" class="nav-item" (click)="closeMenu()">
+  Attractions
+</a>
+        <a href="#accessibility" class="nav-item" (click)="closeMenu()">
+          Accessibility
+        </a>
+
+        <a href="#contact" class="nav-item" (click)="closeMenu()">
+          Contact
+        </a>
+
+        <!-- More dropdown -->
+        <div class="more">
+          <button
+            type="button"
+            class="nav-item more-trigger"
+            (click)="toggleMore()"
+            [attr.aria-expanded]="moreOpen">
+            More
+            <span class="chevron" [class.rotate]="moreOpen"></span>
+          </button>
+
+      <div class="more-dropdown" [class.dropdown-open]="moreOpen">
+  <a routerLink="/about" (click)="closeMenu()">About Us</a>
+  <a routerLink="/gallery" (click)="closeMenu()">Gallery</a>
+  <a routerLink="/careers" (click)="closeMenu()">Careers</a>
+</div>
+        </div>
+
+        <a
+          href="tel:+15037774786"
+          class="mobile-booking"
+          (click)="closeMenu()">
+          Book Your Room <span>↗</span>
+        </a>
+
+      </nav>
+
+      <!-- Desktop Booking -->
+      <a href="tel:+15037774786" class="booking-button">
+        <span>BOOK YOUR ROOM</span>
+        <span class="button-arrow">↗</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button
+        class="menu-button"
+        type="button"
+        (click)="toggleMenu()"
+        [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'"
+        [attr.aria-expanded]="menuOpen">
+        <span [class.line-one]="menuOpen"></span>
+        <span [class.line-two]="menuOpen"></span>
+        <span [class.line-three]="menuOpen"></span>
+      </button>
+
+    </div>
+  </div>
+
+</header>

@@ -1,0 +1,572 @@
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header {
+  width: 100%;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  animation: navbarEntrance 0.7s ease both;
+}
+
+.header-container {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+}
+
+/* TOP STRIP */
+
+.top-strip {
+  background: #173F38;
+  color: #fff;
+}
+
+.top-strip-inner {
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.location,
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+}
+
+.top-icon {
+  color: #D0A66B;
+  font-size: 15px;
+}
+
+.top-contact {
+  gap: 20px;
+}
+
+.top-contact > span {
+  color: #D0A66B;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.top-contact a {
+  color: white;
+  transition: color .3s ease;
+}
+
+.top-contact a:hover {
+  color: #D0A66B;
+}
+
+/* MAIN NAVIGATION */
+
+.navigation-bar {
+  background: rgba(255,255,255,.98);
+  border-bottom: 1px solid #eeeeea;
+  box-shadow: 0 4px 18px rgba(20,40,35,.045);
+  transition: box-shadow .3s ease;
+}
+
+.navigation-bar:hover {
+  box-shadow: 0 7px 24px rgba(20,40,35,.08);
+}
+
+.navigation-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #173F38;
+  color: #D0A66B;
+  border: 1px solid #D0A66B;
+  border-radius: 4px;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 700;
+  transition: transform .4s ease, background .4s ease, color .4s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.08);
+  background: #D0A66B;
+  color: #173F38;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-info strong {
+  color: #173F38;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+
+.brand-info small {
+  color: #898D88;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+}
+
+.nav-item {
+  position: relative;
+  padding: 31px 0;
+  border: none;
+  background: transparent;
+  color: #444A46;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s ease;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 23px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #C69A5C;
+  transition: width .35s cubic-bezier(.2,.8,.2,1);
+}
+
+.nav-item:hover {
+  color: #173F38;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* MORE DROPDOWN */
+
+.more {
+  position: relative;
+}
+
+.more-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chevron {
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+
+.chevron.rotate {
+  transform: rotate(180deg);
+}
+
+.more-dropdown {
+  position: absolute;
+  top: calc(100% - 12px);
+  left: -15px;
+  width: 175px;
+  padding: 9px;
+  background: white;
+  border: 1px solid #eeeeea;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+}
+
+.more:hover .more-dropdown,
+.more-dropdown.dropdown-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.more-dropdown a {
+  display: block;
+  padding: 11px 12px;
+  color: #454B47;
+  font-size: 12px;
+  border-radius: 3px;
+  transition: color .25s ease, background .25s ease, padding .25s ease;
+}
+
+.more-dropdown a:hover {
+  color: #173F38;
+  background: #F7F6F1;
+  padding-left: 17px;
+}
+
+/* BOOKING BUTTON */
+
+.booking-button {
+  min-height: 45px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  background: #D0A66B;
+  color: #173F38;
+  border: 1px solid #D0A66B;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  transition: all .3s ease;
+}
+
+.booking-button:hover {
+  background: #173F38;
+  border-color: #173F38;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(23,63,56,.18);
+}
+
+.button-arrow {
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+
+.booking-button:hover .button-arrow {
+  transform: translate(3px, -3px);
+}
+
+.mobile-booking {
+  display: none;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border: 1px solid #e8e7df;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease;
+}
+
+.menu-button:hover {
+  background: #F7F6F1;
+  border-color: #D0A66B;
+}
+
+.menu-button span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  margin: 5px auto;
+  background: #173F38;
+  transition: transform .35s ease, opacity .25s ease;
+}
+
+.menu-button .line-one {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button .line-two {
+  opacity: 0;
+}
+
+.menu-button .line-three {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 1100px) {
+  .navigation-inner {
+    position: relative;
+    min-height: 74px;
+  }
+
+  .menu-button {
+    display: block;
+    margin-left: auto;
+  }
+
+  .booking-button {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: -4.35%;
+    right: -4.35%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 4.5%;
+    background: white;
+    border-top: 1px solid #eeeeea;
+    box-shadow: 0 15px 25px rgba(0,0,0,.08);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: max-height .45s ease, padding .4s ease, visibility .4s ease;
+  }
+
+  .nav-links.menu-open {
+    max-height: 850px;
+    padding-top: 12px;
+    padding-bottom: 20px;
+    visibility: visible;
+  }
+
+  .nav-item {
+    width: 100%;
+    padding: 13px 0;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .nav-item::after {
+    display: none;
+  }
+
+  .more-trigger {
+    justify-content: space-between;
+  }
+
+  .more-dropdown {
+    position: static;
+    width: 100%;
+    padding: 0 12px;
+    background: #F7F6F1;
+    border: 0;
+    box-shadow: none;
+    border-radius: 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, opacity .3s ease, transform .3s ease, visibility .3s ease;
+  }
+
+  .more-dropdown.dropdown-open {
+    display: block;
+    padding: 5px 12px;
+    max-height: 180px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-booking {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px;
+    background: #D0A66B;
+    color: #173F38;
+    font-size: 12px;
+    font-weight: 800;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  .mobile-booking:hover {
+    background: #173F38;
+    color: white;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 500px) {
+  .header-container {
+    width: 90%;
+  }
+
+  .top-strip-inner {
+    min-height: 33px;
+    gap: 8px;
+  }
+
+  .location {
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .top-contact {
+    gap: 5px;
+  }
+
+  .top-contact > span {
+    display: none;
+  }
+
+  .top-contact a {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    font-size: 24px;
+  }
+
+  .brand-info strong {
+    font-size: 13px;
+  }
+
+  .brand-info small {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+  }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.nav-item:focus-visible,
+.brand:focus-visible,
+.booking-button:focus-visible,
+.menu-button:focus-visible,
+.more-dropdown a:focus-visible {
+  outline: 2px solid #D0A66B;
+  outline-offset: 4px;
+}
+
+/* ENTRANCE ANIMATION */
+
+@keyframes navbarEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header *,
+  .header *::before,
+  .header *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* PREMIUM SOFT SCROLL NAVBAR */
+
+.navigation-bar {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid #eeeeea;
+  box-shadow: 0 3px 15px rgba(23, 63, 56, 0.04);
+  transition: background .35s ease, box-shadow .35s ease;
+}
+
+.header.scrolled .navigation-bar {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border-bottom: 1px solid rgba(232, 231, 223, 0.8);
+  box-shadow: 0 8px 25px rgba(23, 63, 56, 0.09);
+}
+
+/* PREMIUM DESKTOP MORE CHEVRON */
+
+.chevron {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1.8px solid #C69A5C;
+  border-bottom: 1.8px solid #C69A5C;
+  transform: rotate(45deg);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.chevron.rotate {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.more-trigger:hover .chevron {
+  border-color: #173F38;
+}
+
+/* DESKTOP DROPDOWN REFINEMENT */
+
+@media (min-width: 1101px) {
+  .more-dropdown {
+    transform: translateY(12px) scale(.97);
+    transform-origin: top center;
+  }
+
+  .more:hover .more-dropdown,
+  .more-dropdown.dropdown-open {
+    transform: translateY(0) scale(1);
+  }
+}
