@@ -23,7 +23,14 @@
 
 
 
-import { AfterViewInit, Component, ElementRef, OnDestroy, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  inject
+} from '@angular/core';
+
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ROOMS } from './rooms.data';
 
@@ -42,7 +49,7 @@ export class Rooms implements AfterViewInit, OnDestroy {
   rooms = ROOMS;
 
   ngAfterViewInit(): void {
-    // Keep the existing "Back to all rooms" scrolling behavior.
+    // Preserve existing back-to-rooms scrolling.
     if (this.route.snapshot.fragment === 'rooms') {
       setTimeout(() => {
         document.getElementById('rooms')?.scrollIntoView({
@@ -51,25 +58,30 @@ export class Rooms implements AfterViewInit, OnDestroy {
       }, 100);
     }
 
-    // Reveal the heading, room cards and bottom note as they enter view.
+    // Observe heading, cards and note.
     const elements = this.elementRef.nativeElement.querySelectorAll(
-      '.section-heading, .room-card, .rooms-note'
+      '.heading, .reveal, .note'
     );
 
-    this.observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          (entry.target as HTMLElement).classList.add('is-visible');
-          this.observer?.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
-    });
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.observer?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
 
-    elements.forEach((element: HTMLElement, index: number) => {
-      element.style.transitionDelay = `${index * 100}ms`;
+    elements.forEach((element: Element, index: number) => {
+      (element as HTMLElement).style.transitionDelay =
+        `${(index % 4) * 120}ms`;
+
       this.observer?.observe(element);
     });
   }

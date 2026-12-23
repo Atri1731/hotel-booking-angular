@@ -40,9 +40,12 @@
 // }
 
 
-
-
-import { Component } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -52,10 +55,13 @@ import { RouterLink } from '@angular/router';
   styleUrl: './amenities.css',
   imports: [RouterLink],
 })
-export class Amenities {
+export class Amenities implements AfterViewInit, OnDestroy {
+  constructor(private elementRef: ElementRef) {}
+
+  private observer?: IntersectionObserver;
+
   readonly base = 'https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/';
 
- 
   readonly amenities = [
     { title: 'Comfortable queen beds', image: '4-1.jpg' },
     { title: 'Free on-site parking', image: 'banner-3.avif' },
@@ -83,5 +89,32 @@ export class Amenities {
     { title: 'Daily housekeeping', image: 'amenity-1.webp', text: 'Enjoy fresh linens and towels, a tidy room and toiletries restocked on request.' }
   ];
 
+  ngAfterViewInit(): void {
+    const elements = this.elementRef.nativeElement.querySelectorAll(
+      '.hero, .wrap > h2, .wrap > .lead, .tiles figure, .groups article, .row'
+    );
 
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.observer?.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -50px 0px'
+      }
+    );
+
+    elements.forEach((element: Element) => {
+      this.observer?.observe(element);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 }

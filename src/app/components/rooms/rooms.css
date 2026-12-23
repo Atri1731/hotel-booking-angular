@@ -45,97 +45,68 @@ h3 { margin: 0 0 10px; font-size: 19px; }
 .card:hover .button b { transform: translateX(8px); }
 .note { margin: 36px 0 0; text-align: center; color: #52655f; }
 
-/* =================================
-   PREMIUM ROOMS PAGE ANIMATIONS
-================================= */
-
-@keyframes pageFade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes headingReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes roomCardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(55px) scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+/* =====================================
+   SCROLL-TRIGGERED ROOMS ANIMATIONS
+===================================== */
 
 @keyframes roomImageReveal {
   from {
-    transform: scale(1.15);
+    transform: scale(1.12);
   }
   to {
     transform: scale(1);
   }
 }
 
-/* Page background */
-.block {
-  animation: pageFade .9s ease both;
-}
-
-/* Section heading */
-.heading {
-  animation: headingReveal .9s cubic-bezier(.2,.7,.2,1) .15s both;
-}
-
-/* Room cards */
-.reveal {
-  animation: roomCardReveal .85s cubic-bezier(.2,.7,.2,1) both;
-}
-
-.reveal:nth-child(1) {
-  animation-delay: .35s;
-}
-
-.reveal:nth-child(2) {
-  animation-delay: .52s;
-}
-
-.reveal:nth-child(3) {
-  animation-delay: .69s;
-}
-
-.reveal:nth-child(4) {
-  animation-delay: .86s;
-}
-
-/* Images */
-.photo img {
-  animation: roomImageReveal 1.2s ease both;
-}
-
-/* Bottom note */
+/* Initial hidden state */
+.heading,
+.reveal,
 .note {
-  animation: headingReveal .8s ease 1s both;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reveal when entering viewport */
+.heading.is-visible,
+.reveal.is-visible,
+.note.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Room image entrance */
+.photo img {
+  transform: scale(1.12);
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+
+.reveal.is-visible .photo img {
+  transform: scale(1);
+}
+
+/* Keep original card hover effect */
+.card {
+  transition:
+    transform .45s ease,
+    box-shadow .45s ease;
+}
+
+/* Keep original image hover effect */
+.card:hover img {
+  transform: scale(1.12);
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  .heading,
+  .reveal,
+  .note,
+  .photo img {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
