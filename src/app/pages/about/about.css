@@ -514,12 +514,12 @@
   left: 0;
   width: 100%;
   padding: 28px;
-  color: white;
+  color: #ffffff !important;
   z-index: 1;
 }
 
 .highlight-overlay span {
-  color: var(--accent);
+   color: #f4d9a8 !important;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -527,12 +527,13 @@
 
 .highlight-overlay h3 {
   margin: 10px 0;
+    color: #ffffff !important;
   font-family: 'Playfair Display', serif;
   font-size: 22px;
 }
 
 .highlight-overlay p {
-  color: rgba(255, 255, 255, 0.82);
+ color: rgba(255, 255, 255, 0.9) !important;
   font-size: 12px;
   line-height: 1.7;
 }
