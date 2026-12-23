@@ -1,6 +1,10 @@
 
 import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
+import { Rooms } from './components/rooms/rooms';
+import { Attractions } from './components/attractions/attractions';
+import { Accessibility } from './components/accessibility/accessibility';
+import { Contact } from './components/contact/contact';
 
 export const routes: Routes = [
   {
@@ -12,27 +16,23 @@ export const routes: Routes = [
   // Home page section URLs
   {
     path: 'rooms',
-    component: Home,
+    component: Rooms,
     data: { section: 'rooms' }
   },
-  {
-    path: 'services',
-    component: Home,
-    data: { section: 'services' }
-  },
+  
   {
     path: 'attractions',
-    component: Home,
+    component: Attractions,
     data: { section: 'attractions' }
   },
   {
     path: 'accessibility',
-    component: Home,
+    component: Accessibility,
     data: { section: 'accessibility' }
   },
   {
     path: 'contact',
-    component: Home,
+    component: Contact,
     data: { section: 'contact' }
   },
 

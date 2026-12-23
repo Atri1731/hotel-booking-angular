@@ -1,82 +1,38 @@
-<!-- GALLERY HERO -->
-<section class="gallery-hero">
-  <div class="gallery-hero-overlay"></div>
+<header class="hero">
+  <img [src]="hero" alt="Best Value Inn exterior" />
+  <div>
+    <h1>Gallery</h1>
+    <p>Take a look around before you arrive.</p>
+    <a routerLink="/">Home</a> / Gallery
+  </div>
+</header>
 
-  <div class="container gallery-hero-content">
-    <span class="section-label">A GLIMPSE OF OUR STAY</span>
+<section class="gallery">
+  <div class="tabs" role="group" aria-label="Filter photos">
+    @for (f of filters; track f) {
+      <button type="button" [class.on]="filter === f" [attr.aria-pressed]="filter === f" (click)="filter = f">{{ f }}</button>
+    }
+  </div>
 
-    <h1>Our Gallery</h1>
-
-    <p>
-      Explore a visual glimpse of the comfort and convenience
-      you can enjoy at Best Value Inn.
-    </p>
-
-    <a routerLink="/" class="gallery-breadcrumb">
-      Home <span>/</span> Gallery
-    </a>
+  <div class="grid" [class.mosaic]="filter === 'All'">
+    @for (image of visible; track image.url; let i = $index) {
+      <button type="button" class="card" [style.animation-delay.ms]="i * 80"
+              (click)="index = i" [attr.aria-label]="'View ' + image.title">
+        <img [src]="image.url" [alt]="image.title" loading="lazy" />
+        <span>{{ image.title }}</span>
+      </button>
+    }
   </div>
 </section>
 
-<!-- GALLERY SECTION -->
-<section class="gallery-section">
-  <div class="container">
-
-    <div class="gallery-heading">
-      <span class="section-label">EXPLORE OUR SPACE</span>
-      <h2 class="section-title">Moments of Comfort</h2>
-      <p>
-        Take a look at our collection of hotel-inspired spaces
-        and interiors.
-      </p>
-    </div>
-
-    <div class="gallery-grid">
-      @for (image of images; track image.url; let i = $index) {
-        <button
-          type="button"
-          class="gallery-card"
-          [class.gallery-card-large]="i === 0 || i === 3"
-          (click)="openImage(image.url)"
-          [attr.aria-label]="'View ' + image.title"
-        >
-          <img [src]="image.url" [alt]="image.title" />
-
-          <div class="gallery-card-overlay">
-            <span>{{ image.category }}</span>
-            <h3>{{ image.title }}</h3>
-            <span class="gallery-zoom">↗</span>
-          </div>
-        </button>
-      }
-    </div>
-
-  </div>
-</section>
-
-<!-- IMAGE LIGHTBOX -->
-@if (selectedImage) {
-  <div
-    class="gallery-lightbox"
-    (click)="closeImage()"
-    (keydown.escape)="closeImage()"
-    tabindex="0"
-    role="button"
-    aria-label="Close enlarged image"
-  >
-    <button
-      type="button"
-      class="lightbox-close"
-      aria-label="Close image"
-      (click)="closeImage(); $event.stopPropagation()"
-    >
-      ×
-    </button>
-
-    <img
-      [src]="selectedImage"
-      alt="Enlarged gallery photograph"
-      (click)="$event.stopPropagation()"
-    />
+@if (index !== null) {
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" (click)="index = null">
+    <button type="button" class="close" aria-label="Close" (click)="index = null">×</button>
+    <button type="button" class="prev" aria-label="Previous photo" (click)="step(-1); $event.stopPropagation()">‹</button>
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="visible[index].url" [alt]="visible[index].title" />
+      <figcaption>{{ visible[index].title }} ({{ index + 1 }} of {{ visible.length }})</figcaption>
+    </figure>
+    <button type="button" class="next" aria-label="Next photo" (click)="step(1); $event.stopPropagation()">›</button>
   </div>
 }

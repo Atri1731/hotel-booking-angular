@@ -1,4 +1,3 @@
-
 <header class="header" [class.scrolled]="isScrolled">
 
   <!-- Top information strip -->
@@ -30,128 +29,46 @@
       </a>
 
       <!-- Navigation -->
-      <nav class="nav-links" [class.menu-open]="menuOpen">
+     <nav class="nav-links" [class.menu-open]="menuOpen">
 
-        <!-- <a
-          routerLink="/"
-          fragment="home"
-          class="nav-item"
-          (click)="closeMenu()">
-          Home
-        </a>
+  <a routerLink="/" class="nav-item" routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
 
-        <a
-          routerLink="/"
-          fragment="rooms"
-          class="nav-item"
-          (click)="closeMenu()">
-          Rooms & Suites
-        </a>
+  <a routerLink="/rooms" class="nav-item" routerLinkActive="active"
+     (click)="closeMenu()">Rooms & Suites</a>
 
-        <a
-          routerLink="/amenities"
-          routerLinkActive="active"
-          class="nav-item"
-          (click)="closeMenu()">
-          Amenities
-        </a>
+  <a routerLink="/amenities" class="nav-item" routerLinkActive="active"
+     (click)="closeMenu()">Amenities</a>
 
-        <a
-          routerLink="/"
-          fragment="services"
-          class="nav-item"
-          (click)="closeMenu()">
-          Services
-        </a>
+  <a routerLink="/attractions" class="nav-item" routerLinkActive="active"
+     (click)="closeMenu()">Attractions</a>
 
-        <a
-          routerLink="/"
-          fragment="attractions"
-          class="nav-item"
-          (click)="closeMenu()">
-          Attractions
-        </a>
+  <a routerLink="/accessibility" class="nav-item" routerLinkActive="active"
+     (click)="closeMenu()">Accessibility</a>
 
-        <a
-          routerLink="/"
-          fragment="accessibility"
-          class="nav-item"
-          (click)="closeMenu()">
-          Accessibility
-        </a>
+  <a routerLink="/contact" class="nav-item" routerLinkActive="active"
+     (click)="closeMenu()">Contact</a>
 
-        <a
-          routerLink="/"
-          fragment="contact"
-          class="nav-item"
-          (click)="closeMenu()">
-          Contact
-        </a> -->
-<a routerLink="/" class="nav-item" (click)="closeMenu()">
-  Home
-</a>
+  <div class="more" routerLinkActive #moreLinks="routerLinkActive">
+    <button type="button" class="nav-item more-trigger"
+            [class.active]="moreLinks.isActive"
+            (click)="toggleMore()" [attr.aria-expanded]="moreOpen">
+      More
+      <span class="chevron" [class.rotate]="moreOpen"></span>
+    </button>
 
-<a href="/rooms" class="nav-item"
-   (click)="$event.preventDefault(); navigateToHomeSection('rooms', '/rooms')">
-  Rooms & Suites
-</a>
+    <div class="more-dropdown" [class.dropdown-open]="moreOpen">
+      <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
+      <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenu()">Gallery</a>
+      <a routerLink="/careers" routerLinkActive="active" (click)="closeMenu()">Careers</a>
+    </div>
+  </div>
 
-<a routerLink="/amenities" class="nav-item" (click)="closeMenu()">
-  Amenities
-</a>
+  <a href="tel:+15037774786" class="mobile-booking" (click)="closeMenu()">
+    Book Your Room <span>↗</span>
+  </a>
 
-<a href="/services" class="nav-item"
-   (click)="$event.preventDefault(); navigateToHomeSection('services', '/services')">
-  Services
-</a>
-
-<a href="/attractions" class="nav-item"
-   (click)="$event.preventDefault(); navigateToHomeSection('attractions', '/attractions')">
-  Attractions
-</a>
-
-<a href="/accessibility" class="nav-item"
-   (click)="$event.preventDefault(); navigateToHomeSection('accessibility', '/accessibility')">
-  Accessibility
-</a>
-
-<a href="/contact" class="nav-item"
-   (click)="$event.preventDefault(); navigateToHomeSection('contact', '/contact')">
-  Contact
-</a>
-
-        <!-- More dropdown -->
-        <div class="more">
-
-          <button
-            type="button"
-            class="nav-item more-trigger"
-            (click)="toggleMore()"
-            [attr.aria-expanded]="moreOpen">
-
-            More
-            <span class="chevron" [class.rotate]="moreOpen"></span>
-
-          </button>
-
-          <div class="more-dropdown" [class.dropdown-open]="moreOpen">
-
-            <a routerLink="/about" (click)="closeMenu()">About Us</a>
-            <a routerLink="/gallery" (click)="closeMenu()">Gallery</a>
-            <a routerLink="/careers" (click)="closeMenu()">Careers</a>
-
-          </div>
-        </div>
-
-        <a
-          href="tel:+15037774786"
-          class="mobile-booking"
-          (click)="closeMenu()">
-          Book Your Room <span>↗</span>
-        </a>
-
-      </nav>
-
+</nav>
       <!-- Desktop Booking -->
       <a href="tel:+15037774786" class="booking-button">
         <span>BOOK YOUR ROOM</span>

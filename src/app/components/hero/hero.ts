@@ -1,11 +1,14 @@
 
 import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
   templateUrl: './hero.html',
-  styleUrl: './hero.css'
+  styleUrl: './hero.scss',
+  imports:[RouterLink]
+
 })
 export class Hero {
   @Input() title = 'Welcome to Best Value Inn';

@@ -351,3 +351,8 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+:host, :host * {
+  opacity: 1 !important;
+  visibility: visible !important;
+}

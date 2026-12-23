@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
+const BASE = 'https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/';
 
 @Component({
   selector: 'app-gallery',
@@ -9,46 +11,38 @@ import { RouterLink } from '@angular/router';
   styleUrl: './gallery.css'
 })
 export class Gallery {
-  selectedImage: string | null = null;
+  // readonly hero = BASE + 'banner-33.png';
+  readonly hero = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1800';
+  readonly filters = ['All', 'Rooms', 'Property'];
+  filter = 'All';
+  index: number | null = null;
 
-  images = [
-    {
-      title: 'Comfortable Guest Room',
-      category: 'Rooms',
-      url: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000'
-    },
-    {
-      title: 'Modern Hotel Interior',
-      category: 'Interiors',
-      url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1000'
-    },
-    {
-      title: 'Relaxing Bedroom',
-      category: 'Rooms',
-      url: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1000'
-    },
-    {
-      title: 'Welcoming Reception',
-      category: 'Interiors',
-      url: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000'
-    },
-    {
-      title: 'Comfortable Living Space',
-      category: 'Interiors',
-      url: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000'
-    },
-    {
-      title: 'Hotel Room Details',
-      category: 'Rooms',
-      url: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1000'
-    }
-  ];
+  readonly images = [
+    ['4-1.jpg', 'Comfortable beds', 'Rooms'],
+    ['banner-33.png', 'Hotel exterior', 'Property'],
+    ['1.jpg', 'Guest room', 'Rooms'],
+    ['cta.avif', 'Front desk service', 'Property'],
+    ['2.jpg', 'Family room', 'Rooms'],
+    ['banner-3.avif', 'Free parking', 'Property'],
+    ['6-1.jpg', 'Bath and shower', 'Rooms'],
+    ['banner-2.avif', 'SE 82nd location', 'Property']
+  ].map(([file, title, category]) => ({ url: BASE + file, title, category }));
 
-  openImage(url: string): void {
-    this.selectedImage = url;
+  get visible() {
+    return this.images.filter(i => this.filter === 'All' || i.category === this.filter);
   }
 
-  closeImage(): void {
-    this.selectedImage = null;
+  step(by: number): void {
+    if (this.index === null) return;
+    const total = this.visible.length;
+    this.index = (this.index + by + total) % total;
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKey(event: KeyboardEvent): void {
+    if (this.index === null) return;
+    if (event.key === 'Escape') this.index = null;
+    if (event.key === 'ArrowRight') this.step(1);
+    if (event.key === 'ArrowLeft') this.step(-1);
   }
 }

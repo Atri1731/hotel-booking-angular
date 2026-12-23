@@ -5,12 +5,14 @@ import {
   ElementRef,
   OnDestroy
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-attractions',
   standalone: true,
   templateUrl: './attractions.html',
-  styleUrl: './attractions.css'
+  styleUrl: './attractions.css',
+  imports: [RouterLink],
 })
 export class Attractions implements AfterViewInit, OnDestroy {
   private observer?: IntersectionObserver;

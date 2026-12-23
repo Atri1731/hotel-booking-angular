@@ -1,222 +1,53 @@
-
-<main class="amenities-page">
-
-  <!-- Hero -->
-  <section class="amenities-hero">
-    <div class="hero-overlay"></div>
-
-    <div class="container hero-content">
-      <span class="section-label">BEST VALUE INN · PORTLAND</span>
+<main>
+  <header class="hero">
+    <img [src]="base + 'banner-33.png'" alt="Best Value Inn exterior and parking" />
+    <div>
       <h1>Hotel Amenities</h1>
-      <p>
-        Everything you need for a comfortable and memorable stay.
-        Enjoy thoughtful facilities and friendly service.
-      </p>
+      <p>Comfort and convenience at Best Value Inn, Portland</p>
+    </div>
+  </header>
 
-      <div class="highlight-list">
-        <span>Smoke-Free Hotel</span>
-        <span>24-Hour Front Desk</span>
-        <span>Free Parking</span>
-        <span>Free WiFi</span>
-        <span>Pet-Friendly</span>
+  <section class="wrap">
+    <h2>Amenities for every stay</h2>
+    <p class="lead">The essentials for a relaxed visit, in your room and around the property.</p>
+    <div class="tiles">
+      @for (a of amenities; track a.title) {
+        <figure>
+          <img [src]="base + a.image" [alt]="a.title" loading="lazy" />
+          <figcaption>{{ a.title }}</figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Hotel Features</h2>
+      <p class="lead">Room features can vary, so call us if you need a particular one.</p>
+      <div class="groups">
+        @for (g of featureGroups; track g.title) {
+          <article class="reveal">
+            <span class="icon" aria-hidden="true">{{ g.icon }}</span>
+            <h3>{{ g.title }}</h3>
+            <ul>
+              @for (item of g.items; track item) { <li>{{ item }}</li> }
+            </ul>
+          </article>
+        }
       </div>
     </div>
   </section>
 
-  <!-- Main amenities -->
-  <section class="amenities-main">
-    <div class="container">
-
-      <div class="section-heading">
-        <span class="section-label">COMFORT & CONVENIENCE</span>
-        <h2 class="section-title">Amenities For A Comfortable Stay</h2>
-        <p>
-          Everything you need for a relaxing and enjoyable experience
-          at Best Value Inn.
-        </p>
-      </div>
-
-      <div class="amenities-grid">
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/4-1.jpg"
-              alt="King sized bed in hotel room"
-              loading="lazy"
-            />
-            <span class="image-number">01</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">ROOM COMFORT</span>
-            <h3>King Sized Bed</h3>
-            <p>
-              Rest comfortably in a welcoming room with spacious
-              sleeping arrangements.
-            </p>
-          </div>
-        </article>
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/banner-33.png"
-              alt="Best Value Inn hotel exterior and parking"
-              loading="lazy"
-            />
-            <span class="image-number">02</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">CONVENIENCE</span>
-            <h3>Free Parking</h3>
-            <p>
-              Convenient parking facilities to make arriving
-              and leaving easier.
-            </p>
-          </div>
-        </article>
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/cta.avif"
-              alt="Hotel property"
-              loading="lazy"
-            />
-            <span class="image-number">03</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">FRESH ENVIRONMENT</span>
-            <h3>Non Smoking</h3>
-            <p>
-              Enjoy a smoke-free environment throughout
-              the designated hotel areas.
-            </p>
-          </div>
-        </article>
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/4.jpg"
-              alt="Hotel room with television"
-              loading="lazy"
-            />
-            <span class="image-number">04</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">ENTERTAINMENT</span>
-            <h3>Cable or Satellite Television</h3>
-            <p>
-              Relax with television entertainment
-              during your stay.
-            </p>
-          </div>
-        </article>
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/amenity-1.webp"
-              alt="Hotel ice and vending machines"
-              loading="lazy"
-            />
-            <span class="image-number">05</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">GUEST FACILITIES</span>
-            <h3>Ice / Vending Machines</h3>
-            <p>
-              Convenient access to selected vending
-              and ice facilities.
-            </p>
-          </div>
-        </article>
-
-        <article class="amenity-card">
-          <div class="amenity-image">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/4-1.jpg"
-              alt="Hotel guest room"
-              loading="lazy"
-            />
-            <span class="image-number">06</span>
-          </div>
-          <div class="amenity-content">
-            <span class="amenity-category">ACCESSIBILITY</span>
-            <h3>Wheelchair Accessible</h3>
-            <p>
-              Accessibility information and assistance
-              are available from our front desk.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Hotel features -->
-  <section class="hotel-features">
-    <div class="container">
-
-      <div class="features-layout">
-
-        <div class="features-image">
-          <div class="features-image-frame">
-            <img
-              src="https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/4.jpg"
-              alt="Best Value Inn comfortable guest room"
-              loading="lazy"
-            />
-          </div>
-          <div class="image-caption">
-            <span>BEST VALUE INN</span>
-            <strong>Your Comfort Comes First</strong>
-          </div>
+  <section class="wrap">
+    <h2>Services during your stay</h2>
+    @for (s of services; track s.title) {
+      <div class="row reveal">
+        <img [src]="base + s.image" [alt]="s.title" loading="lazy" />
+        <div>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
         </div>
-
-        <div class="features-content">
-          <span class="section-label">MORE TO ENJOY</span>
-          <h2>Hotel Features</h2>
-
-          <p>
-            We focus on the essentials that help make
-            every guest's stay comfortable and convenient.
-          </p>
-
-          <div class="features-list">
-            <div><span>✓</span> Complimentary WiFi</div>
-            <div><span>✓</span> Air Conditioning</div>
-            <div><span>✓</span> Microwave in Selected Rooms</div>
-            <div><span>✓</span> Television in Guest Rooms</div>
-            <div><span>✓</span> Refrigerator in Selected Rooms</div>
-            <div><span>✓</span> Guest Parking</div>
-            <div><span>✓</span> Front Desk Assistance</div>
-            <div><span>✓</span> Accessible Room Information</div>
-          </div>
-        </div>
-
       </div>
-    </div>
+    }
   </section>
-
-  <!-- CTA -->
-  <section class="amenities-cta">
-    <div class="cta-decoration"></div>
-
-    <div class="container">
-      <span class="section-label">YOUR STAY MATTERS</span>
-      <h2>Experience Comfort, Care, and Convenience</h2>
-      <p>
-        Make your next Portland visit comfortable.
-        Our team is ready to help you plan your stay.
-      </p>
-
-      <a href="tel:+15037774786" class="cta-button">
-        Contact Our Hotel <span>↗</span>
-      </a>
-    </div>
-  </section>
-
 </main>

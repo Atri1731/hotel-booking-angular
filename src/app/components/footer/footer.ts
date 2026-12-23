@@ -4,12 +4,14 @@ import {
   ElementRef,
   OnDestroy
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
   templateUrl: './footer.html',
-  styleUrl: './footer.css'
+  styleUrl: './footer.css',
+  imports: [RouterLink],
 })
 export class Footer implements AfterViewInit, OnDestroy {
   private observer?: IntersectionObserver;
