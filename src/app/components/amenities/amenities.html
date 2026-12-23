@@ -1,59 +1,40 @@
-<main>
-<header class="hero">
-  <img
-    [src]="base + 'banner-33.png'"
-    alt="Best Value Inn hotel"
-  />
 
-  <div class="hero-overlay"></div>
+<section class="page" id="amenities">
+  <header class="amenities-hero">
+    <span class="hero-kicker">AMENITIES</span>
 
-  <div class="hero-content">
-    <h1>Hotel Amenities</h1>
-    <p>Comfort and convenience at Best Value Inn, Portland</p>
-  </div>
-</header>
+    <h2 class="hero-title">
+      Stay easy. <em>Stay comfortable.</em>
+    </h2>
 
-  <section class="wrap">
-    <h2>Amenities for every stay</h2>
-    <p class="lead">The essentials for a relaxed visit, in your room and around the property.</p>
-    <div class="tiles">
-      @for (a of amenities; track a.title) {
-        <figure>
-          <img [src]="base + a.image" [alt]="a.title" loading="lazy" />
-          <figcaption>{{ a.title }}</figcaption>
-        </figure>
-      }
-    </div>
-  </section>
+    <p class="hero-description">
+      What you can enjoy at Best Value Inn, Portland.
+    </p>
+  </header>
 
-  <section class="band">
-    <div class="wrap">
-      <h2>Hotel Features</h2>
-      <p class="lead">Room features can vary, so call us if you need a particular one.</p>
-      <div class="groups">
-        @for (g of featureGroups; track g.title) {
-          <article class="reveal">
-            <span class="icon" aria-hidden="true">{{ g.icon }}</span>
-            <h3>{{ g.title }}</h3>
-            <ul>
-              @for (item of g.items; track item) { <li>{{ item }}</li> }
-            </ul>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
+  <div class="groups">
+    @for (group of groups; track group.title; let i = $index) {
+      <article>
+        <small>0{{ i + 1 }}</small>
 
-  <section class="wrap">
-    <h2>Services during your stay</h2>
-    @for (s of services; track s.title) {
-      <div class="row reveal">
-        <img [src]="base + s.image" [alt]="s.title" loading="lazy" />
-        <div>
-          <h3>{{ s.title }}</h3>
-          <p>{{ s.text }}</p>
-        </div>
-      </div>
+        <h3>{{ group.title }}</h3>
+        <p>{{ group.subtitle }}</p>
+
+        <ul>
+          @for (item of group.items; track item.name) {
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="item.icon" />
+              </svg>
+
+              <div>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.text }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      </article>
     }
-  </section>
-</main>
+  </div>
+</section>

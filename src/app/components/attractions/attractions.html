@@ -1,104 +1,87 @@
-<section class="attractions-section section-padding" id="attractions">
 
-  <div class="container">
+<section class="page" id="attractions">
 
-    <div class="attractions-heading">
-      <span class="section-label">EXPLORE PORTLAND</span>
+  <!-- Section heading -->
+  <header class="section-heading">
+    <span>EXPLORE PORTLAND</span>
+    <h2>Nearby Attractions</h2>
+    <p>Discover popular places, local dining and experiences around Best Value Inn.</p>
+  </header>
 
-      <h2 class="section-title">
-        Discover Places Around Us
-      </h2>
-
-      <p>
-        Enjoy convenient access to shopping, dining and popular
-        destinations during your stay at Best Value Inn.
-      </p>
-    </div>
-
-    <div class="attractions-grid">
-
-      <!-- Eastport Plaza -->
-      <article class="attraction-card">
-        <div class="attraction-image">
-          <img
-            src="https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=800"
-            alt="Shopping destination">
-          <span class="distance">0.4 mi</span>
-        </div>
-
-        <div class="attraction-content">
-          <span class="card-number">01 / SHOPPING</span>
-          <h3>Eastport Plaza</h3>
-          <p>
-            Explore nearby shopping, stores and everyday conveniences
-            at Eastport Plaza.
-          </p>
-        </div>
-      </article>
-
-      <!-- Fubonn Shopping Center -->
-      <article class="attraction-card">
-        <div class="attraction-image">
-          <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
-            alt="Shopping center">
-          <span class="distance">0.5 mi</span>
-        </div>
-
-        <div class="attraction-content">
-          <span class="card-number">02 / SHOPPING</span>
-          <h3>Fubonn Shopping Center</h3>
-          <p>
-            Visit a nearby shopping destination with Asian grocery
-            stores and specialty shops.
-          </p>
-        </div>
-      </article>
-
-      <!-- HK Cafe -->
-      <article class="attraction-card">
-        <div class="attraction-image">
-          <img
-            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800"
-            alt="Restaurant dining">
-          <span class="distance">0.5 mi</span>
-        </div>
-
-        <div class="attraction-content">
-          <span class="card-number">03 / DINING</span>
-          <h3>HK Cafe</h3>
-          <p>
-            Enjoy Chinese cuisine and dim sum at this nearby
-            dining destination.
-          </p>
-        </div>
-      </article>
-
-      <!-- Black Bear Diner -->
-      <article class="attraction-card">
-        <div class="attraction-image">
-          <img
-            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
-            alt="Restaurant interior">
-          <span class="distance">0.2 mi</span>
-        </div>
-
-        <div class="attraction-content">
-          <span class="card-number">04 / DINING</span>
-          <h3>Black Bear Diner</h3>
-          <p>
-            Find a convenient nearby place to enjoy a casual
-            dining experience.
-          </p>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="attractions-footer">
-      <p>Explore Portland with Best Value Inn as your comfortable base.</p>
-    </div>
-
+  <!-- Category filters -->
+  <div class="filters">
+    @for (item of filters; track item) {
+      <button
+        type="button"
+        [class.on]="filter === item"
+        [attr.aria-pressed]="filter === item"
+        (click)="setFilter(item)">
+        {{ item }}
+      </button>
+    }
   </div>
 
+  <!-- Attractions and map -->
+  <div class="layout">
+
+    <!-- Attractions list -->
+    <ul #placeList class="place-list">
+      @for (place of visible; track place.name; let i = $index) {
+        <li
+          class="place-item"
+          [class.on]="active === place"
+          [style.transitionDelay.ms]="(i % 6) * 70">
+
+          <button
+            type="button"
+            [attr.aria-pressed]="active === place"
+            (click)="select(place)">
+
+            <b class="number">{{ i + 1 }}</b>
+
+            <span class="place-details">
+              {{ place.name }}
+              <small>{{ place.category }}</small>
+            </span>
+
+            <em>{{ place.distance }}</em>
+
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- Interactive map -->
+    <aside #map class="map-card">
+
+      <div class="map-top">
+        <span class="map-dot"></span>
+        <span>EXPLORE ON MAP</span>
+      </div>
+
+      <iframe
+        [src]="mapUrl"
+        [title]="'Map of ' + active.name"
+        loading="lazy">
+      </iframe>
+
+      <div class="info">
+        <div class="info-content">
+          <span class="info-label">SELECTED DESTINATION</span>
+          <h3>{{ active.name }}</h3>
+          <p>{{ active.text || active.category + ' · ' + active.distance }}</p>
+        </div>
+
+        <a
+          [href]="directions(active)"
+          target="_blank"
+          rel="noopener">
+          Get Directions <span>↗</span>
+        </a>
+      </div>
+
+    </aside>
+
+  </div>
 </section>
