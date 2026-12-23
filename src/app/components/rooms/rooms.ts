@@ -49,7 +49,6 @@ export class Rooms implements AfterViewInit, OnDestroy {
   rooms = ROOMS;
 
   ngAfterViewInit(): void {
-    // Preserve existing back-to-rooms scrolling.
     if (this.route.snapshot.fragment === 'rooms') {
       setTimeout(() => {
         document.getElementById('rooms')?.scrollIntoView({
@@ -58,7 +57,6 @@ export class Rooms implements AfterViewInit, OnDestroy {
       }, 100);
     }
 
-    // Observe heading, cards and note.
     const elements = this.elementRef.nativeElement.querySelectorAll(
       '.heading, .reveal, .note'
     );
@@ -73,14 +71,14 @@ export class Rooms implements AfterViewInit, OnDestroy {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
       }
     );
 
     elements.forEach((element: Element, index: number) => {
       (element as HTMLElement).style.transitionDelay =
-        `${(index % 4) * 120}ms`;
+        `${index === 0 ? 0 : Math.min((index - 1) * 120, 360)}ms`;
 
       this.observer?.observe(element);
     });
@@ -90,3 +88,4 @@ export class Rooms implements AfterViewInit, OnDestroy {
     this.observer?.disconnect();
   }
 }
+

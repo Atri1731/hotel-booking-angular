@@ -6,7 +6,7 @@
 
   <div class="grid">
     @for (room of rooms; track room.slug; let i = $index) {
-      <div class="reveal" [style.animationDelay.ms]="i * 150">
+      <div class="reveal">
         <article class="card">
           <div class="photo">
             <img [src]="room.photos[0]" [alt]="room.name" loading="lazy">
