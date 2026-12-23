@@ -20,24 +20,26 @@
 ===================================== */
 
 .page {
-  padding: 90px max(4%, calc((100% - 1200px) / 2));
+  padding: 45px max(4%, calc((100% - 1200px) / 2)) 75px;
   background:
     radial-gradient(circle at 5% 10%, rgba(200,154,85,.07), transparent 28%),
     var(--cream);
-  scroll-margin-top: 130px;
+  scroll-margin-top: 100px;
 }
 
 /* =====================================
    SECTION HEADING
 ===================================== */
-
 .section-heading {
-  margin-bottom: 38px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 28px;
+  text-align: center;
 }
 
 .section-heading span {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: #9a7238;
   font-size: 12px;
   font-weight: 700;
@@ -45,17 +47,17 @@
 }
 
 .section-heading h2 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: var(--green);
   font: 600 clamp(34px, 4.5vw, 54px)/1.12 'Playfair Display', Georgia, serif;
 }
 
 .section-heading p {
-  margin: 0;
+  margin: 0 auto;
   color: var(--muted);
   font-size: 15px;
+  line-height: 1.6;
 }
-
 /* =====================================
    CATEGORY FILTERS
 ===================================== */
@@ -255,6 +257,8 @@
   transition: all .3s ease;
 }
 
+
+
 .place-item button:hover .arrow,
 .place-item.on .arrow {
   opacity: 1;
@@ -410,34 +414,9 @@
 /* =====================================
    RESPONSIVE DESIGN
 ===================================== */
-
-@media (max-width: 1000px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 22px;
-  }
-
-  .place-item button {
-    gap: 10px;
-    padding: 13px 11px;
-  }
-
-  .place-item em {
-    max-width: 85px;
-  }
-
-  .map-card iframe {
-    height: 420px;
-  }
-
-  .info {
-    flex-wrap: wrap;
-  }
-}
-
 @media (max-width: 860px) {
   .page {
-    padding: 70px 5%;
+    padding: 40px 5% 65px;
   }
 
   .layout {
@@ -461,68 +440,22 @@
 
 @media (max-width: 500px) {
   .page {
-    padding: 55px 16px 65px;
+    padding: 30px 16px 55px;
   }
 
   .section-heading {
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .section-heading h2 {
-    font-size: 35px;
+    font-size: 34px;
+    margin: 8px 0;
   }
 
   .section-heading p {
     font-size: 13px;
   }
-
-  .filters {
-    gap: 22px;
-    margin-bottom: 22px;
-  }
-
-  .filters button {
-    font-size: 13px;
-  }
-
-  .map-card {
-    border-radius: 18px;
-  }
-
-  .map-card iframe {
-    height: 280px;
-  }
-
-  .info {
-    align-items: stretch;
-    padding: 19px;
-  }
-
-  .info a {
-    width: 100%;
-  }
-
-  .place-item button {
-    gap: 10px;
-    padding: 13px 10px;
-  }
-
-  .number {
-    flex-basis: 34px;
-    height: 34px;
-    font-size: 12px;
-  }
-
-  .place-details {
-    font-size: 12px;
-  }
-
-  .place-item em {
-    max-width: 75px;
-    font-size: 10px;
-  }
 }
-
 /* =====================================
    REDUCED MOTION ACCESSIBILITY
 ===================================== */

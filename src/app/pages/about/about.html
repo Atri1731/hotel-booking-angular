@@ -1,238 +1,132 @@
-<!-- HOTEL STORY SECTION -->
-<section class="about-story section-padding">
-  <div class="container story-grid">
 
-    <!-- Story Image -->
-    <div class="story-image reveal-left">
+<section class="about" id="about">
+
+  <!-- HERO SECTION -->
+  <header class="hero-animation">
+    <span>ABOUT US</span>
+    <h1>About Best Value Inn</h1>
+    <p>A budget-friendly motel on SE 82nd Avenue in Portland, Oregon.</p>
+  </header>
+
+  <!-- CHECK IN / CHECK OUT -->
+  <div class="stay reveal">
+
+    <div class="times">
+      <div>
+        <span>Check-in</span>
+        <strong>3:00 PM</strong>
+      </div>
+
+      <i aria-hidden="true">→</i>
+
+      <div>
+        <span>Check-out</span>
+        <strong>11:00 AM</strong>
+      </div>
+    </div>
+
+    <ul>
+      <li><b aria-hidden="true">✓</b>Free parking &amp; WiFi</li>
+      <li><b aria-hidden="true">✓</b>40&quot; flat-screen TV</li>
+    </ul>
+
+  </div>
+
+  <!-- HOTEL STORY -->
+  <div class="story">
+
+    <div class="photo reveal reveal-left">
       <img
-        src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000"
-        alt="Comfortable and welcoming hotel room"
-      />
-
-      <div class="story-image-label">
-        <span>WELCOME TO</span>
-        <strong>BEST VALUE INN</strong>
-        <small>PORTLAND, OREGON</small>
-      </div>
+        [src]="photo"
+        alt="Guest room at Best Value Inn"
+        loading="lazy"
+      >
     </div>
 
-    <!-- Story Content -->
-    <div class="story-content reveal-right">
+    <div class="story-content reveal reveal-right">
 
-      <span class="section-label">OUR STORY</span>
+      <span class="eyebrow">YOUR COMFORT MATTERS</span>
 
-      <h2 class="section-title">
-        Your Comfort Is Our Priority
-      </h2>
+      <h2>Simple, comfortable stays</h2>
 
       <p>
-        Welcome to Best Value Inn, conveniently located in Portland,
-        Oregon. We aim to provide guests with a comfortable and
-        convenient place to stay while visiting the city.
+        We offer straightforward rooms with single, double and king bed options,
+        for travelers who want the essentials at a fair price.
       </p>
 
       <p>
-        Whether you are travelling for business, enjoying a family
-        visit, or exploring Portland, our goal is to make your stay
-        welcoming, relaxing, and great value.
+        You'll find us at 3310 SE 82nd Ave, Portland, OR 97266.
       </p>
 
-      <p>
-        With convenient access to nearby shopping, dining, and local
-        attractions, Best Value Inn offers a practical base for
-        discovering the Portland area.
-      </p>
-
-      <a routerLink="/" fragment="rooms" class="story-button">
-        Explore Our Rooms <span>↗</span>
+      <a class="button" routerLink="/" fragment="rooms">
+        View Our Rooms →
       </a>
 
     </div>
 
   </div>
-</section>
 
+  <!-- HIGHLIGHTS -->
+  <div class="highlights">
 
-<!-- WHY CHOOSE US SECTION -->
-<section class="why-choose-section">
-  <div class="container">
+    @for (item of highlights; track item.title; let i = $index) {
 
-    <div class="why-heading reveal-heading">
-      <span class="section-label">THE BEST VALUE EXPERIENCE</span>
+      <article class="reveal" [style.--card-index]="i">
 
-      <h2 class="section-title">
-        Why Choose Best Value Inn?
-      </h2>
+        <b>0{{ i + 1 }}</b>
 
-      <p>
-        Enjoy a convenient and comfortable stay with the essential
-        amenities you need while exploring Portland.
-      </p>
-    </div>
+        <h3>{{ item.title }}</h3>
 
-    <div class="why-choose-grid">
+        <p>{{ item.text }}</p>
 
-      <div class="why-card reveal-card">
-        <div class="why-icon">📍</div>
-        <span class="why-number">01</span>
+      </article>
 
-        <h3>Convenient Location</h3>
-
-        <p>
-          Stay in a convenient Portland location with access to
-          nearby shopping, dining, and local attractions.
-        </p>
-      </div>
-
-      <div class="why-card reveal-card">
-        <div class="why-icon">🛏️</div>
-        <span class="why-number">02</span>
-
-        <h3>Comfortable Rooms</h3>
-
-        <p>
-          Choose from room options designed to provide a relaxing
-          place to unwind after a busy day.
-        </p>
-      </div>
-
-      <div class="why-card reveal-card">
-        <div class="why-icon">✨</div>
-        <span class="why-number">03</span>
-
-        <h3>Essential Amenities</h3>
-
-        <p>
-          Enjoy useful conveniences including free Wi-Fi, parking,
-          air conditioning, and a 24-hour front desk.
-        </p>
-      </div>
-
-      <div class="why-card reveal-card">
-        <div class="why-icon">🤝</div>
-        <span class="why-number">04</span>
-
-        <h3>Friendly Service</h3>
-
-        <p>
-          Our team is here to help make your visit convenient
-          and your stay a pleasant experience.
-        </p>
-      </div>
-
-    </div>
+    }
 
   </div>
-</section>
 
+  <!-- FAQ SECTION -->
+  <div class="faq">
 
-<!-- HOTEL HIGHLIGHTS SECTION -->
-<section class="hotel-highlights">
-  <div class="container">
+    <span class="faq-label reveal">GOOD TO KNOW</span>
 
-    <div class="highlights-heading">
-      <span class="section-label">MADE FOR YOUR COMFORT</span>
-      <h2 class="section-title">Everything You Need for a Relaxing Stay</h2>
-      <p>
-        Enjoy convenient facilities and thoughtful essentials
-        throughout your stay at Best Value Inn.
-      </p>
-    </div>
+    <h2 class="reveal">Frequently Asked Questions</h2>
 
-    <div class="highlights-grid">
+    @for (faq of faqs; track faq.question; let i = $index) {
 
-      <div class="highlight-card highlight-main">
-        <img
-          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1000"
-          alt="Comfortable hotel room"
-        />
+      <details class="reveal" [style.--card-index]="i">
 
-        <div class="highlight-overlay">
-          <span>01 / COMFORT</span>
-          <h3>Relax in Comfort</h3>
-          <p>Choose a room that suits your stay and unwind.</p>
-        </div>
-      </div>
+        <summary>{{ faq.question }}</summary>
 
-      <div class="highlight-card">
-        <img
-          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800"
-          alt="Hotel guest service"
-        />
+        <p>{{ faq.answer }}</p>
 
-        <div class="highlight-overlay">
-          <span>02 / SERVICE</span>
-          <h3>24-Hour Front Desk</h3>
-          <p>Assistance whenever you need it.</p>
-        </div>
-      </div>
+      </details>
 
-      <div class="highlight-card">
-        <img
-          src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800"
-          alt="Wireless internet technology"
-        />
+    }
 
-        <div class="highlight-overlay">
-          <span>03 / CONNECTIVITY</span>
-          <h3>Free Wi-Fi</h3>
-          <p>Stay connected during your visit.</p>
-        </div>
-      </div>
-
-      <div class="highlight-card">
-        <img
-          src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=800"
-          alt="Parking area"
-        />
-
-        <div class="highlight-overlay">
-          <span>04 / CONVENIENCE</span>
-          <h3>Free Parking</h3>
-          <p>Enjoy the convenience of on-site parking.</p>
-        </div>
-      </div>
-
-    </div>
   </div>
-</section>
 
-<!-- ABOUT PAGE CTA SECTION -->
-<section class="about-cta">
-  <div class="about-cta-overlay"></div>
+  <!-- CONTACT CTA -->
+  <div class="cta reveal">
 
-  <div class="container about-cta-content">
+    <span>WE ARE HERE TO HELP</span>
 
-    <span class="section-label">PLAN YOUR VISIT</span>
+    <h2>Still have questions?</h2>
 
-    <h2>
-      Your Comfortable Stay in Portland
-      <span>Starts Here.</span>
-    </h2>
+    <p>Send us a message or call the hotel.</p>
 
-    <p>
-      Looking for a convenient place to stay?
-      Get in touch with Best Value Inn and plan your visit.
-    </p>
+    <div class="cta-actions">
 
-    <div class="about-cta-actions">
-
-      <a href="tel:+15037774786" class="cta-primary">
-        <span>Call to Book</span>
-        <span class="cta-arrow">↗</span>
+      <a class="button" routerLink="/contact">
+        Contact Us →
       </a>
 
-      <a routerLink="/" class="cta-secondary">
-        Explore Our Website
+      <a class="outline" href="tel:+15037774786">
+        +1 (503) 777-4786
       </a>
 
     </div>
 
-    <div class="cta-contact-info">
-      <span>3310 SE 82nd Ave, Portland, OR 97266</span>
-      <span class="cta-divider"></span>
-      <span>+1 (503) 777-4786</span>
-    </div>
-
   </div>
+
 </section>
