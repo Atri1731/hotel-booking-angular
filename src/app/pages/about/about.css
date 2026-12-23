@@ -646,3 +646,44 @@ details p {
   }
 
 }
+
+header {
+  padding: 110px 20px 150px;
+  background:
+    linear-gradient(rgba(11, 37, 31, 0.72), rgba(11, 37, 31, 0.82)),
+    url('https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/banner-33.png')
+    center / cover no-repeat;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 75px 16px 110px;
+  }
+}
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b251f;
+}
+
+header::before,
+header::after {
+  content: '';
+  position: absolute;
+}
+
+header::before {
+  inset: -16px;
+  z-index: -2;
+  background: url('https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/banner-33.png')
+    center / cover no-repeat;
+  filter: blur(4px);
+}
+
+header::after {
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 37, 31, 0.72);
+}

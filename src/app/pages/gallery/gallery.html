@@ -1,13 +1,19 @@
 <header class="hero">
   <img [src]="hero" alt="Best Value Inn exterior" />
   <div>
-    <h1>Gallery</h1>
+    <small>A GLIMPSE OF OUR STAY</small>
+    <h1>Our Gallery</h1>
     <p>Take a look around before you arrive.</p>
     <a routerLink="/">Home</a> / Gallery
   </div>
 </header>
 
 <section class="gallery">
+  <div class="heading">
+    <small>EXPLORE OUR SPACE</small>
+    <h2>Moments of Comfort</h2>
+  </div>
+
   <div class="tabs" role="group" aria-label="Filter photos">
     @for (f of filters; track f) {
       <button type="button" [class.on]="filter === f" [attr.aria-pressed]="filter === f" (click)="filter = f">{{ f }}</button>

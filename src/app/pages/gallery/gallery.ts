@@ -11,8 +11,7 @@ const BASE = 'https://bestvaluepdx.psmtech.website/wp-content/uploads/2026/09/';
   styleUrl: './gallery.css'
 })
 export class Gallery {
-  // readonly hero = BASE + 'banner-33.png';
-  readonly hero = 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1800';
+  readonly hero = BASE + 'banner-33.png';
   readonly filters = ['All', 'Rooms', 'Property'];
   filter = 'All';
   index: number | null = null;
@@ -25,7 +24,11 @@ export class Gallery {
     ['2.jpg', 'Family room', 'Rooms'],
     ['banner-3.avif', 'Free parking', 'Property'],
     ['6-1.jpg', 'Bath and shower', 'Rooms'],
-    ['banner-2.avif', 'SE 82nd location', 'Property']
+    ['banner-2.avif', 'SE 82nd location', 'Property'],
+    ['3-1.jpg', 'In-room television', 'Rooms'],
+    ['amenity-1.webp', 'Guest facilities', 'Property'],
+    ['1-1.jpg', 'Non-smoking room', 'Rooms'],
+    ['4.jpg', 'Room details', 'Rooms']
   ].map(([file, title, category]) => ({ url: BASE + file, title, category }));
 
   get visible() {
