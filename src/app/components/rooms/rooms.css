@@ -110,3 +110,13 @@ h3 { margin: 0 0 10px; font-size: 19px; }
     transition: none;
   }
 }
+
+/* Less space above the Rooms heading */
+.block { padding-top: 32px; }
+.heading { margin-bottom: 32px; }
+.heading span { display: block; margin: 0; }
+
+@media (max-width: 600px) {
+  .block { padding-top: 24px; }
+  .heading { margin-bottom: 24px; }
+}
