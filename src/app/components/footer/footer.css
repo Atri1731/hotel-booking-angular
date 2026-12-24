@@ -356,3 +356,10 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+.brand-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}

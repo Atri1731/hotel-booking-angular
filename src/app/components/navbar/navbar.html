@@ -20,13 +20,16 @@
     <div class="header-container navigation-inner">
 
       <!-- Brand -->
-      <a routerLink="/" class="brand" (click)="closeMenu()">
+      <!-- <a routerLink="/" class="brand" (click)="closeMenu()">
         <span class="brand-mark">B</span>
         <span class="brand-info">
           <strong>BEST VALUE INN</strong>
           <small>PORTLAND, OREGON</small>
         </span>
-      </a>
+      </a> -->
+      <a routerLink="/" class="brand" (click)="closeMenu()">
+  <img src="logo.svg" alt="Best Value Inn" class="brand-logo" />
+</a>
 
       <!-- Navigation -->
      <nav class="nav-links" [class.menu-open]="menuOpen">
