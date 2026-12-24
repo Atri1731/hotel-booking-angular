@@ -1,176 +1,112 @@
 
 :host {
   display: block;
+  overflow: hidden;
+  background: #f7f3ea;
+  color: #14342d;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 .page {
-  padding-bottom: 90px;
-  background: #d6c396;
-  color: #14342d;
-  scroll-margin-top: 130px;
+  padding-bottom: 0;
 }
 
-/* HERO SECTION */
+/* =================================
+   HERO SECTION
+================================= */
 
-header {
-  padding: 80px 20px 150px;
+.amenities-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 20px 140px;
   text-align: center;
   color: #fff;
+
   background:
-    radial-gradient(60% 90% at 80% 0, #2c6d5c, transparent),
-    #0b251f;
-  overflow: hidden;
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(71, 133, 111, .35),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #0b251f,
+      #143f34 65%,
+      #0b251f
+    );
 }
 
-header span {
+.amenities-hero::before,
+.amenities-hero::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(230, 196, 140, .13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.amenities-hero::before {
+  width: 380px;
+  height: 380px;
+  top: -240px;
+  right: -80px;
+}
+
+.amenities-hero::after {
+  width: 280px;
+  height: 280px;
+  bottom: -220px;
+  left: -80px;
+}
+
+.hero-kicker {
+  position: relative;
   display: block;
+  margin-bottom: 18px;
   color: #e6c48c;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 5px;
 }
 
-h2 {
-  margin: 16px 0;
-  font: 600 clamp(34px, 5.5vw, 62px)/1.1 "Playfair Display", Georgia, serif;
+.hero-title {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 18px;
+
+  color: #fff;
+
+  font: 600 clamp(38px, 6vw, 68px)/1.1
+    'Playfair Display', Georgia, serif;
 }
 
-h2 em {
-  color: #e6c48c;
+.hero-title em {
+  color: #f4d9a8;
+  font-weight: 500;
 }
 
-header p {
+.hero-description {
+  position: relative;
   margin: 0;
   color: #c3d3ce;
-}
-
-header h2 {
-  color: #fff;
-}
-
-header h2 em {
-  color: #f4d9a8;
-}
-
-/* AMENITY CARDS */
-
-.groups {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  width: min(1180px, 92%);
-  margin: -90px auto 0;
-}
-
-article {
-  padding: 34px 26px 22px;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 30px 60px rgba(11, 37, 31, .16);
-  transition:
-    transform .4s ease,
-    box-shadow .4s ease;
-}
-
-article:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 40px 70px rgba(11, 37, 31, .28);
-}
-
-small {
-  color: #b18a42;
-  font: italic 600 34px Georgia, serif;
-}
-
-h3 {
-  margin: 10px 0 4px;
-  font: 600 26px "Playfair Display", Georgia, serif;
-}
-
-article > p {
-  margin: 0 0 18px;
-  color: #6a7a75;
-  font-size: 14px;
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-li {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 0 -12px;
-  padding: 14px 12px;
-  border-radius: 16px;
-  transition:
-    background .3s ease,
-    color .3s ease,
-    transform .3s ease;
-}
-
-li:hover {
-  background: #14342d;
-  color: #fff;
-  transform: scale(1.04);
-}
-
-/* ICONS */
-
-svg {
-  flex: 0 0 46px;
-  height: 46px;
-  padding: 11px;
-  border-radius: 50%;
-  background: #f4ead6;
-  fill: none;
-  stroke: #8f6a36;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition:
-    transform .5s ease,
-    background .3s ease,
-    stroke .3s ease;
-}
-
-li:hover svg {
-  transform: rotate(360deg);
-  background: #e6c48c;
-  stroke: #14342d;
-}
-
-strong,
-li span {
-  display: block;
-}
-
-strong {
   font-size: 15px;
+  line-height: 1.8;
 }
 
-li span {
-  margin-top: 3px;
-  font-size: 12.5px;
-  opacity: .7;
-}
-
-/* ==================================
-   HERO SCROLL REVEAL ANIMATION
-================================== */
+/* =================================
+   HERO ANIMATIONS
+================================= */
 
 .hero-kicker,
 .hero-title,
 .hero-description {
   opacity: 0;
-  transform: translateY(35px);
+  transform: translateY(30px);
   transition:
     opacity .85s ease,
     transform .85s cubic-bezier(.22, 1, .36, 1);
@@ -183,66 +119,285 @@ li span {
   transform: translateY(0);
 }
 
-/* ==================================
-   AMENITY CARD REVEAL ANIMATION
-================================== */
+/* =================================
+   AMENITIES CARDS
+================================= */
+
+.groups {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 22px;
+
+  width: min(1100px, 90%);
+  margin: -75px auto 0;
+
+  z-index: 2;
+}
 
 .groups article {
-  opacity: 0;
-  transform: translateY(55px) scale(.96);
+  position: relative;
+  overflow: hidden;
+
+  padding: 32px 26px 24px;
+
+  border: 1px solid rgba(20, 52, 45, .06);
+  border-radius: 22px;
+
+  background: #fff;
+
+  box-shadow: 0 18px 50px rgba(11, 37, 31, .09);
+
   transition:
-    opacity .9s ease,
-    transform .9s cubic-bezier(.22, 1, .36, 1),
-    box-shadow .4s ease;
+    transform .55s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .55s ease,
+    background .4s ease;
 }
 
-.groups article.is-visible {
+/* Top gold line */
+
+.groups article::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: #e6c48c;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform .5s ease;
+}
+
+.groups article:hover::before {
+  transform: scaleX(1);
+}
+
+.groups article:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 65px rgba(11, 37, 31, .16);
+}
+
+/* Middle card */
+
+.groups article:nth-child(2) {
+  background: #e6c48c;
+  color: #14342d;
+}
+
+.groups article:nth-child(2)::before {
+  background: #14342d;
+}
+
+.groups article:nth-child(2) svg {
+  background: #fff;
+}
+
+.groups article:nth-child(2) small {
+  background: #14342d;
+  color: #f4d9a8;
+}
+
+.groups article:nth-child(2) li:hover {
+  background: rgba(255, 255, 255, .45);
+}
+
+/* Card number */
+
+.groups small {
+  display: inline-grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  background: #f8f0e1;
+  color: #9a7136;
+
+  font: italic 600 20px Georgia, serif;
+
+  transition: transform .45s ease;
+}
+
+.groups article:hover small {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+/* Card headings */
+
+.groups h3 {
+  margin: 18px 0 6px;
+
+  font: 600 25px/1.2
+    'Playfair Display', Georgia, serif;
+
+  color: inherit;
+}
+
+.groups article > p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  opacity: .75;
+}
+
+/* Card lists */
+
+.groups ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groups li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px 7px;
+
+  border-radius: 10px;
+
+  transition:
+    transform .35s ease,
+    background .35s ease;
+}
+
+.groups li:hover {
+  transform: translateX(7px);
+  background: rgba(177, 138, 66, .14);
+}
+
+/* Icons */
+
+.groups svg {
+  flex: 0 0 42px;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 10px;
+
+  border-radius: 13px;
+
+  background: #f5ecda;
+
+  fill: none;
+  stroke: #8f6a36;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  transition:
+    transform .4s ease,
+    background .4s ease;
+}
+
+.groups li:hover svg {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* Text */
+
+.groups strong {
+  display: block;
+  color: inherit;
+  font-size: 14px;
+}
+
+.groups li span {
+  display: block;
+  margin-top: 3px;
+
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: .75;
+}
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+.groups article {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
-/* Keep hover effect after reveal */
+.motion-ready .groups article {
+  opacity: 0;
+  transform: translateY(40px);
 
-.groups article.is-visible:hover {
-  transform: translateY(-10px) scale(1);
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .55s ease;
 }
 
-/* RESPONSIVE */
+.motion-ready .groups article.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-@media (max-width: 960px) {
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
   .groups {
-    grid-template-columns: minmax(0, 1fr);
-    width: min(560px, 92%);
+    grid-template-columns: 1fr;
+    width: min(620px, 90%);
+  }
+
+  .groups article {
+    padding: 30px 26px;
   }
 }
 
 @media (max-width: 500px) {
-  header {
-    padding: 56px 16px 120px;
+  .amenities-hero {
+    padding: 64px 18px 110px;
   }
 
-  article {
-    padding: 26px 20px 16px;
-    border-radius: 22px;
+  .groups {
+    margin-top: -60px;
+  }
+
+  .groups article {
+    padding: 24px 18px 18px;
+  }
+
+  .groups h3 {
+    font-size: 23px;
   }
 }
 
-/* ACCESSIBILITY */
+/* =================================
+   ACCESSIBILITY
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-kicker,
-  .hero-title,
-  .hero-description,
-  .groups article {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-kicker,
+  .hero-title,
+  .hero-description,
+  .groups article,
+  .motion-ready .groups article {
+    opacity: 1;
+    transform: none;
   }
 }
+

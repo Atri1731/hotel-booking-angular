@@ -7,15 +7,18 @@ import {
   inject
 } from '@angular/core';
 
+import { AmenitiesDetails } from './amenities-details';
+
 @Component({
   selector: 'app-amenities',
   standalone: true,
   templateUrl: './amenities.html',
-  styleUrl: './amenities.css'
+  styleUrl: './amenities.css',
+  imports: [AmenitiesDetails]
 })
 export class Amenities implements AfterViewInit, OnDestroy {
 
-  private elementRef = inject(ElementRef);
+  private elementRef = inject(ElementRef<HTMLElement>);
   private observer?: IntersectionObserver;
 
   groups = [
@@ -54,15 +57,18 @@ export class Amenities implements AfterViewInit, OnDestroy {
   ];
 
   ngAfterViewInit(): void {
-    const elements: HTMLElement[] = Array.from(
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const elements: NodeListOf<HTMLElement> =
       this.elementRef.nativeElement.querySelectorAll(
         '.hero-kicker, .hero-title, .hero-description, .groups article'
-      )
-    );
+      );
 
     this.observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             this.observer?.unobserve(entry.target);
@@ -70,16 +76,17 @@ export class Amenities implements AfterViewInit, OnDestroy {
         });
       },
       {
-        threshold: 0.15,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
       }
     );
 
     elements.forEach((element, index) => {
-      const delay = index < 3 ? index * 150 : (index - 3) * 180;
+      const delay = index < 3
+        ? index * 140
+        : (index - 3) * 160;
 
       element.style.transitionDelay = `${delay}ms`;
-
       this.observer?.observe(element);
     });
   }

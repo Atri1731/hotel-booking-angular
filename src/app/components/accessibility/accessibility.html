@@ -1,66 +1,53 @@
+<section class="page" id="accessibility">
+  <header>
+    <span class="label">ACCESSIBILITY</span>
+    <h1>Accessibility Services</h1>
+    <p>We want every guest to feel welcome. Best Value Inn offers ground-floor, wheelchair-accessible rooms and ADA-compliant features designed for comfort and independence.</p>
+    <a class="btn" href="tel:+15037774786">Call for ADA Details</a>
+  </header>
 
-<section class="accessibility-section section-padding" id="accessibility">
-  <div class="container">
-
-    <div class="accessibility-heading">
-      <span class="section-label">ACCESSIBILITY</span>
-      <h2 class="section-title">
-        Comfort and Convenience for Every Guest
-      </h2>
-      <p>
-        We want every guest to enjoy a comfortable stay.
-        Contact our team to discuss accessibility requirements
-        and available room features.
-      </p>
+  <div class="wrap split">
+    <div class="photo">
+      <img [src]="base + 'banner-33.png'" alt="Best Value Inn property" />
     </div>
+    <ul>
+      @for (f of features; track f.title) {
+        <li>
+          <span class="icon" aria-hidden="true">{{ f.icon }}</span>
+          <div>
+            <h3>{{ f.title }}</h3>
+            <p>{{ f.text }}</p>
+            <ul class="points">@for (p of f.points; track p) { <li>{{ p }}</li> }</ul>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
 
-    <div class="accessibility-grid">
-
-      <div class="access-card">
-        <div class="access-icon">♿</div>
-        <h3>Accessible Rooms</h3>
-        <p>Ask our team about available ADA-accessible rooms.</p>
-      </div>
-
-      <div class="access-card">
-        <div class="access-icon">🚿</div>
-        <h3>Roll-In Showers</h3>
-        <p>Ask about rooms with roll-in shower facilities.</p>
-      </div>
-
-      <div class="access-card">
-        <div class="access-icon">✓</div>
-        <h3>Bathroom Grab Bars</h3>
-        <p>Contact us to confirm bathroom support features.</p>
-      </div>
-
-      <div class="access-card">
-        <div class="access-icon">🚪</div>
-        <h3>Room Access</h3>
-        <p>Discuss room access arrangements with our front desk.</p>
-      </div>
-
-      <div class="access-card">
-        <div class="access-icon">☎</div>
-        <h3>Front Desk Assistance</h3>
-        <p>Our team can provide information about accessibility.</p>
-      </div>
-
-      <div class="access-card">
-        <div class="access-icon">♡</div>
-        <h3>Guest Support</h3>
-        <p>Let us know your requirements before booking.</p>
-      </div>
-
+  <div class="band">
+    <div class="wrap">
+      <h2>Ground-Floor Access, No Stairs Required</h2>
+      <p>Every room at Best Value Inn opens directly onto ground-level parking, so getting to your room never means stairs or an elevator.</p>
     </div>
+  </div>
 
-    <div class="accessibility-cta">
-      <div>
-        <h3>Need an ADA Accessible Room?</h3>
-        <p>Call our front desk to confirm available facilities and room details.</p>
-      </div>
-      <a href="tel:+15037774786">Call for ADA Details ↗</a>
+  <div class="wrap why">
+    <h2>Why Guests Appreciate Our Accessibility</h2>
+    <ul>
+      @for (b of benefits; track b.title) {
+        <li>
+          <span aria-hidden="true">{{ b.icon }}</span>
+          <strong>{{ b.title }}</strong>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="wrap cta">
+    <div>
+      <h2>Need Special Accommodations?</h2>
+      <p>We're here to help make your stay as comfortable as possible. Please contact us in advance to discuss any specific accessibility needs.</p>
     </div>
-
+    <a class="btn" href="tel:+15037774786">+1 (503) 777-4786</a>
   </div>
 </section>

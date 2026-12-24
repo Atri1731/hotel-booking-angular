@@ -1,5 +1,7 @@
 
 <section class="page" id="amenities">
+
+  <!-- HERO SECTION -->
   <header class="amenities-hero">
     <span class="hero-kicker">AMENITIES</span>
 
@@ -10,19 +12,26 @@
     <p class="hero-description">
       What you can enjoy at Best Value Inn, Portland.
     </p>
+
+    <div class="hero-decoration"></div>
   </header>
 
+  <!-- AMENITIES CARDS -->
   <div class="groups">
+
     @for (group of groups; track group.title; let i = $index) {
-      <article>
+      <article class="amenity-card">
+
         <small>0{{ i + 1 }}</small>
 
         <h3>{{ group.title }}</h3>
+
         <p>{{ group.subtitle }}</p>
 
         <ul>
           @for (item of group.items; track item.name) {
             <li>
+
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path [attr.d]="item.icon" />
               </svg>
@@ -31,10 +40,17 @@
                 <strong>{{ item.name }}</strong>
                 <span>{{ item.text }}</span>
               </div>
+
             </li>
           }
         </ul>
+
       </article>
     }
+
   </div>
+
 </section>
+
+<!-- ROOM, SERVICES AND OTHER DETAILS -->
+<app-amenities-details />

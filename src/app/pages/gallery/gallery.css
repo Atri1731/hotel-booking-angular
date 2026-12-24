@@ -56,3 +56,4 @@ h2 { margin: 8px 0 0; color: var(--green); font: 700 clamp(30px, 4vw, 42px)/1.2 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
